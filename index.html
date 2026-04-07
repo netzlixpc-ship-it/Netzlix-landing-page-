@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netzlix Premium - Elite Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+        :root { --netflix-red: #E50914; --gold: linear-gradient(45deg, #FFD700, #FFFACD, #FFA500, #FDB931, #8B6508); --glass: rgba(255, 255, 255, 0.1); }
+        body { background-color: #000; color: #fff; font-family: 'Roboto', sans-serif; overflow-x: hidden; scroll-behavior: smooth; margin:0; }
+
+        /* NEON & GOLDEN ANIMATION */
+        #intro-overlay { position: fixed; inset: 0; background: #000; z-index: 100000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        
+        .logo-container { display: flex; align-items: baseline; }
+        .n-initial { font-size: 150px; font-weight: 900; color: var(--netflix-red); opacity: 0; transform: scale(2); animation: nPop 0.8s ease-out forwards; text-shadow: 0 0 30px rgba(229, 9, 20, 0.8); }
+        .rest-text { font-size: 100px; font-weight: 900; color: var(--netflix-red); letter-spacing: -5px; opacity: 0; transform: translateX(-20px); animation: neonGlow 1s ease-out 0.8s forwards; text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff0000; }
+        
+        .made-by { margin-top: 20px; font-size: 24px; font-weight: 900; background: var(--gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; opacity: 0; transform: translateY(20px); animation: goldSlide 1s ease-out 1.5s forwards; letter-spacing: 5px; text-transform: uppercase; }
+
+        @keyframes nPop { to { opacity: 1; transform: scale(1); } }
+        @keyframes neonGlow { to { opacity: 1; transform: translateX(0); } }
+        @keyframes goldSlide { to { opacity: 1; transform: translateY(0); } }
+
+        /* UI ELEMENTS */
+        .glass-card { background: var(--glass); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; transition: 0.3s; }
+        .glass-card:hover { border-color: var(--netflix-red); box-shadow: 0 0 30px rgba(229, 9, 20, 0.3); }
+        .golden-text { background: var(--gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+        .btn-premium { background: var(--netflix-red); transition: 0.4s; border-radius: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
+        .btn-premium:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(229, 9, 20, 0.4); }
+        .hero-bg { background: linear-gradient(to top, #000 5%, transparent 40%, #000 95%), url('https://i.pinimg.com/736x/b8/af/da/b8afdad6ce060c62f92076424ed5fab7.jpg'); background-size: cover; background-position: center; min-height: 100vh; }
+        .status-dot { height: 8px; width: 8px; background-color: #22c55e; border-radius: 50%; display: inline-block; margin-right: 10px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div class="logo-container italic">
+            <span class="n-initial">N</span>
+            <span class="rest-text">ETZLIX</span>
+        </div>
+        <div class="made-by">Made By Daksh</div>
+    </div>
+
+    <div id="main-content" style="display:none;">
+        <section class="hero-bg flex flex-col">
+            <nav class="p-8 flex justify-between items-center px-12">
+                <h1 class="text-red-600 text-5xl font-black italic tracking-tighter">NETZLIX</h1>
+                <button onclick="openSecret()" class="border-2 border-yellow-600 text-yellow-500 px-6 py-2 rounded-full font-bold text-xs hover:bg-yellow-600 hover:text-black transition">🔞 VIP ACCESS</button>
+            </nav>
+
+            <div class="flex-grow flex flex-col items-center justify-center text-center px-4">
+                <div class="mb-6 flex items-center bg-white/5 px-6 py-2 rounded-full border border-white/10">
+                    <span class="status-dot"></span>
+                    <span class="text-xs font-bold tracking-widest text-gray-300 uppercase">2,840 Users Watching Live</span>
+                </div>
+                
+                <h2 class="text-7xl md:text-9xl font-black mb-12 golden-text italic tracking-tighter">THE ELITE HUB</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 w-full max-w-6xl mb-20">
+                    
+                    <div class="glass-card p-12">
+                        <i class="fas fa-download text-5xl text-red-600 mb-6"></i>
+                        <h3 class="text-2xl font-black mb-8 golden-text uppercase tracking-widest">Download Apps</h3>
+                        <a href="https://www.mediafire.com/file/s2ftl0dj573xop3/_Netzlix_Android_apk_19709988.apk/file" target="_blank" class="btn-premium py-6 mb-4"><i class="fab fa-android mr-3 text-2xl"></i> ANDROID APK</a>
+                        <a href="https://www.mediafire.com/file/b7vcco67abnehxn/_Netzlix_TV_apk_19709989.apk/file" target="_blank" class="btn-premium py-6"><i class="fas fa-tv mr-3 text-2xl"></i> SMART TV APK</a>
+                    </div>
+
+                    <div class="glass-card p-12">
+                        <i class="fas fa-play-circle text-5xl text-red-600 mb-6"></i>
+                        <h3 class="text-2xl font-black mb-8 golden-text uppercase tracking-widest">Instant Stream</h3>
+                        <div class="space-y-4">
+                            <a href="https://netzlixandroidwebsite.netlify.app/" target="_blank" class="btn-premium py-4 text-sm">MOBILE SERVER</a>
+                            <a href="https://netzlixtvwebsitee.netlify.app/" target="_blank" class="btn-premium py-4 text-sm">TV SERVER</a>
+                            <a href="https://netzlixpcwebsite.netlify.app/" target="_blank" class="btn-premium py-4 text-sm">PC / MAC HUB</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 max-w-5xl mx-auto">
+            <h3 class="text-4xl font-black golden-text italic mb-10 uppercase">Global Chat</h3>
+            <div class="glass-card p-8 bg-zinc-900/40">
+                <div id="comment-list" class="h-64 overflow-y-auto mb-6 space-y-4 p-4">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center font-bold text-xl">D</div>
+                        <div>
+                            <p class="text-red-500 font-black">Daksh Admin <span class="text-[10px] bg-red-600 text-white px-3 py-1 rounded-full ml-2">OWNER</span></p>
+                            <p class="text-gray-300 mt-1">Naya Update Aa Gaya Hai! Enjoy Karo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <input type="text" id="comment-input" placeholder="Type a message..." class="flex-1 bg-black/60 p-5 rounded-2xl text-white outline-none border border-white/10">
+                    <button onclick="addComment()" class="bg-red-600 px-10 rounded-2xl font-black uppercase text-sm">Send</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-black py-20 border-t border-yellow-600/20 text-center">
+            <div class="golden-text grid grid-cols-3 gap-4 mb-12 text-[10px] tracking-[4px] uppercase">
+                <div>Fast Support</div>
+                <div>No Logs</div>
+                <div>Daksh Dev</div>
+            </div>
+            <p class="text-[10px] opacity-20 tracking-[15px] uppercase">© 2026 NETZLIX ELITE</p>
+        </footer>
+
+        <div id="pass-modal" class="fixed inset-0 bg-black/95 z-[200000] hidden items-center justify-center backdrop-blur-xl">
+            <div class="text-center p-12 bg-zinc-900 rounded-[40px] border border-yellow-600/30 max-w-sm w-full">
+                <h3 class="golden-text text-3xl mb-8">VIP HUB</h3>
+                <input type="password" id="secret-pass" class="w-full p-5 bg-black border border-zinc-800 rounded-2xl mb-6 text-center text-white font-bold tracking-widest" placeholder="ENTER CODE">
+                <button onclick="checkPass()" class="bg-red-600 w-full py-5 rounded-2xl font-black uppercase">Unlock Vault</button>
+                <button onclick="closeModal()" class="text-gray-600 mt-6 text-xs block w-full uppercase font-bold">Back</button>
+            </div>
+        </div>
+
+        <section id="secret-content" class="py-24 px-6 bg-zinc-950 border-t-8 border-red-600 hidden">
+            <h3 class="text-5xl font-black mb-20 golden-text text-center italic uppercase">Premium Vault</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+                <div class="glass-card overflow-hidden group cursor-pointer">
+                    <img src="https://imagex1.sx.cdn.live/images/pinporn/2021/05/27/25246440.jpg?width=300" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                    <p class="p-4 text-[10px] text-center golden-text font-black">Elite Hub - Part 1</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        window.onload = () => {
+            setTimeout(() => {
+                const overlay = document.getElementById('intro-overlay');
+                overlay.style.transition = 'opacity 1s ease';
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                }, 1000);
+            }, 4500); // Animation duration adjustment
+        };
+
+        function openSecret() { document.getElementById('pass-modal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('pass-modal').style.display = 'none'; }
+        
+        function checkPass() {
+            if(document.getElementById('secret-pass').value === "1818") {
+                closeModal();
+                document.getElementById('secret-content').style.display = 'block';
+                window.scrollTo({ top: document.getElementById('secret-content').offsetTop, behavior: 'smooth' });
+            } else { alert("ACCESS DENIED"); }
+        }
+
+        function addComment() {
+            const inp = document.getElementById('comment-input');
+            const list = document.getElementById('comment-list');
+            if(inp.value.trim()){
+                const div = document.createElement('div');
+                div.className = "flex gap-4 animate-bounce-short";
+                div.innerHTML = `<div class="w-12 h-12 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-sm">U</div>
+                                <div><p class="text-gray-500 font-bold text-xs uppercase">User</p><p class="text-white mt-1">${inp.value}</p></div>`;
+                list.appendChild(div);
+                inp.value = "";
+                list.scrollTop = list.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
